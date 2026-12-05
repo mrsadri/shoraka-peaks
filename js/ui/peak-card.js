@@ -10,7 +10,7 @@ export function peakStats(l) {
   if (l === 0) return null;
   const rate = maxRate("cash", l);
   if (l === 1) return { sales: "بدون حداقل", profit: pct(rate) + " از فروش ثالث", cap: "با بالاترین نرخ نقدی این قله در بیمه ثالث" };
-  return { sales: money(SALES_MIN[l]) + " تومان", profit: money(SALES_MIN[l] * rate / 100) + " تومان", cap: "اگر همه این فروش، ثالث نقدی با بالاترین نرخ این قله (" + pct(rate) + ") باشد" };
+  return { sales: money(SALES_MIN[l]) + " تومان", profit: money(SALES_MIN[l] * rate / 100) + " تومان", cap: "اگر همه این فروش ثالث نقدی باشد، با بالاترین نرخ این قله (" + pct(rate) + ")" };
 }
 function showCard(el, l) {
   const p = PEAKS[l], st = peakStats(l);
