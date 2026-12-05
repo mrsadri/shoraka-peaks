@@ -1,9 +1,35 @@
 # قله‌های شرکا — Commission landing page
 
-Static single-page site (RTL, Persian) deployed with GitHub Pages.
+Static single-page site (RTL, Persian) deployed with GitHub Pages from `main`.
+No build step and no dependencies: plain HTML, CSS files and native ES modules.
 
-- `index.html` — the whole page (HTML + CSS + JS inline)
-- `fonts/` — DanaVF (variable) and Vazirmatn fallback
-- `.nojekyll` — serve files as-is, no Jekyll build
+## Structure
 
-To update: edit `index.html`, commit, push to `main`. Pages redeploys automatically.
+```
+index.html            markup only
+css/
+  base.css            fonts, design tokens, reset, buttons, headings, reveal motion
+  nav.css … footer.css   one file per page section, each with its own breakpoints
+js/
+  main.js             entry point: starts each section in order
+  data/               content and numbers (peaks, rates, FAQ) — edit these to change figures
+  lib/                helpers: DOM shortcuts, Persian number formatting, math
+  ui/                 one module per section or widget
+fonts/                DanaVF (variable) and Vazirmatn fallback
+.nojekyll             serve files as-is, no Jekyll build
+```
+
+Microsoft Clarity is loaded by the inline snippet in `<head>`.
+
+## Run locally
+
+ES modules do not load from `file://`, so serve the folder:
+
+```sh
+python3 -m http.server 8000
+# open http://localhost:8000
+```
+
+## Deploy
+
+Commit and push to `main`; GitHub Pages redeploys automatically.
