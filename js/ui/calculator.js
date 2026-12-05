@@ -1,13 +1,14 @@
 // Calculator: two sliders (sales, on-time score) place the partner on a peak and show what the next peak needs.
 import { $, $$, reduced } from "../lib/dom.js";
-import { fa, money } from "../lib/format.js";
+import { fa, money, pct } from "../lib/format.js";
 import { clamp } from "../lib/math.js";
 import { PEAKS, SALES_MIN, SALES_TXT, SCORE_GT, SCORE_TXT } from "../data/peaks.js";
-import { CASH, INST } from "../data/rates.js";
-import { renderRates } from "./rates-table.js";
+import { maxRate, TOP } from "../data/rates.js";
+import { showRatesFor } from "./rates-table.js";
 
 const salesEl = $("#sales"), scoreEl = $("#score"), ladder = $("#ladder"), flag = $("#flag"), nextEl = $("#next");
-const RUNG_BG = ["", "rgba(62,49,35,.45)", "rgba(85,65,44,.4)", "rgba(108,82,54,.36)", "rgba(132,102,63,.32)", "rgba(156,122,71,.28)", "rgba(179,140,74,.26)", "rgba(199,157,75,.24)", "rgba(215,170,72,.22)", "rgba(226,180,74,.22)"];
+// Rung tints on a light panel: faint brown at Alvand, warming to gold at Damavand.
+const RUNG_BG = ["", "rgba(132,102,63,.08)", "rgba(140,108,64,.1)", "rgba(156,122,71,.12)", "rgba(170,132,70,.14)", "rgba(186,145,70,.16)", "rgba(199,157,75,.18)", "rgba(210,166,72,.21)", "rgba(218,173,72,.24)", "rgba(226,180,74,.28)"];
 
 function buildLadder() {
   for (let l = 9; l >= 1; l--) {
@@ -34,13 +35,13 @@ function nextShell(pk) {
   if (pk === 9) return `<div class="nx-hd"><span class="nx-eb">بام شرکا</span><h3>شما بر بلندترین قله ایستاده‌اید</h3></div>
     <div class="nx-grid top">
       <div class="nx-blk"><p class="nx-big">بالاترین نرخ‌ها مال شماست.<span class="nx-sm">با همین فروش و خوش‌حسابی، دماوند را نگه دارید. جابه‌جایی هر ماه حداکثر یک قله است.</span></p></div>
-      <div class="nx-blk gain"><span class="nx-lb">کارمزد شما روی دماوند</span><p class="nx-big">تا ۴۰٪ نقدی و تا ۲۱٪ قسطی</p></div>
+      <div class="nx-blk gain"><span class="nx-lb">کارمزد بیمه ثالث شما روی دماوند</span><p class="nx-big">تا ${pct(TOP.cash)} نقدی و تا ${pct(TOP.installment)} قسطی</p></div>
     </div>`;
   const nx = pk + 1;
   const req = (k, lb) => `<div class="nx-blk req" data-k="${k}"><div class="nx-row"><span class="nx-lb">${lb}</span><span class="nx-ok"></span></div><p class="nx-big"></p><div class="meter"><i></i></div><div class="nx-row nx-ft"><span class="now"></span><span class="tgt"></span></div></div>`;
   return `<div class="nx-hd"><span class="nx-eb">قله بعدی · ${fa(nx)}</span><h3>چه چیزی مرا به ${PEAKS[nx].name} می‌برد؟</h3></div>
-    <div class="nx-grid">${req("s", "فروش ماهانه")}${req("q", "امتیاز خوش‌حسابی")}
-      <div class="nx-blk gain"><span class="nx-lb">سود بیشتر در هر ماه، روی ${PEAKS[nx].name}</span><p class="nx-big"></p><span class="nx-sm">کف بازه با نرخ قسطی و سقف آن با نرخ نقدی شرکت‌های درجه ۱ در بیمه ثالث</span></div>
+    <div class="nx-grid">${req("s", "کل فروش ماهانه")}${req("q", "امتیاز خوش‌حسابی")}
+      <div class="nx-blk gain"><span class="nx-lb">سود بیشتر در هر ماه، روی ${PEAKS[nx].name}</span><p class="nx-big"></p><span class="nx-sm">کف بازه با بالاترین نرخ قسطی و سقف آن با بالاترین نرخ نقدی در بیمه ثالث، اگر همه این فروش بیمه ثالث باشد.</span></div>
     </div>`;
 }
 function fillNext() {
@@ -62,8 +63,8 @@ function fillNext() {
   set("q", qOk, qOk ? "شرط خوش‌حسابی برقرار است" : `<b>${fa(pts)} امتیاز</b> بیشتر` + (S > 0 ? `<span class="nx-sm">یعنی حدود ${money(pts / 100 * S)} تومان قسط معوق کمتر</span>` : ""),
     (Q - 84) / (tq - 84), "اکنون: " + fa(Q), "هدف: بالای " + fa(SCORE_GT[nx]));
   const Sn = Math.max(S, SALES_MIN[nx]);
-  const lo = Sn * INST[1][nx] / 100 - S * INST[1][pk] / 100;
-  const hi = Sn * CASH[1][nx] / 100 - S * CASH[1][pk] / 100;
+  const lo = Sn * maxRate("installment", nx) / 100 - S * maxRate("installment", pk) / 100;
+  const hi = Sn * maxRate("cash", nx) / 100 - S * maxRate("cash", pk) / 100;
   $(".gain .nx-big", nextEl).textContent = rangeTxt(lo, hi);
 }
 function setNext(pk) {
@@ -88,9 +89,9 @@ function calc() {
     const names = [$("#pkName"), $("#mineName")];
     if (lastPeak >= 0 && !reduced) { names.forEach((n) => n.classList.add("swap")); setTimeout(() => names.forEach((n) => { n.textContent = PEAKS[pk].name; n.classList.remove("swap"); }), 160); }
     else names.forEach((n) => (n.textContent = PEAKS[pk].name));
-    $("#mineCash").textContent = fa(CASH[1][pk]) + "٪";
-    $("#mineInst").textContent = fa(INST[1][pk]) + "٪";
-    renderRates(pk);
+    $("#mineCash").textContent = pk ? pct(maxRate("cash", pk)) : "پایه";
+    $("#mineInst").textContent = pk ? pct(maxRate("installment", pk)) : "پایه";
+    showRatesFor(pk);
     setNext(pk);
     lastPeak = pk;
   } else fillNext();

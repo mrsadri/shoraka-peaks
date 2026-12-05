@@ -11,3 +11,11 @@ export function money(v) {
   const m = Math.round(v / 1e6);
   return m < 1 ? "کمتر از ۱ میلیون" : fa(m) + " میلیون";
 }
+
+/** Percent in Persian digits: 24 → «۲۴٪». */
+export const pct = (v) => fa(v) + "٪";
+
+export const NOT_ANNOUNCED = "اعلام نشده";
+
+/** A {min, max} span as text: «از ۱۴٪ تا ۴۰٪», a single «۴٪» when flat, or «اعلام نشده» when null. */
+export const spanText = (s) => (!s ? NOT_ANNOUNCED : s.min === s.max ? pct(s.max) : "از " + pct(s.min) + " تا " + pct(s.max));

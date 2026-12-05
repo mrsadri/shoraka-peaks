@@ -12,7 +12,9 @@ css/
   nav.css … footer.css   one file per page section, each with its own breakpoints
 js/
   main.js             entry point: starts each section in order
-  data/               content and numbers (peaks, rates, FAQ) — edit these to change figures
+  data/rates.js       RATES_THIRD_PARTY: the only place commission numbers live.
+                      Every rate on the page (hero, tables, calculator) is read or derived from it.
+  data/               peaks, FAQ and other content
   lib/                helpers: DOM shortcuts, Persian number formatting, math
   ui/                 one module per section or widget
 fonts/                DanaVF (variable) and Vazirmatn fallback
@@ -26,9 +28,12 @@ Microsoft Clarity is loaded by the inline snippet in `<head>`.
 ES modules do not load from `file://`, so serve the folder:
 
 ```sh
-python3 -m http.server 8000
-# open http://localhost:8000
+npx serve .
+# or: python3 -m http.server 8000  (works, but its small connection queue can
+#     occasionally drop one of the many module requests; reload if a section is blank)
 ```
+
+When adding a module under `js/`, also add a `<link rel="modulepreload">` for it in `index.html`.
 
 ## Deploy
 

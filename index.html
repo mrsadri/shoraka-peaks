@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="قله‌های شرکا: طرح کارمزد عملکردی شرکای بیمه‌بازار. بر اساس فروش و امتیاز خوش‌حسابی روی یکی از ۹ قله قرار بگیرید و تا ۴۰٪ کارمزد نقدی و تا ۲۱٪ کارمزد قسطی بگیرید.">
+<meta name="description" content="قله‌های شرکا: جشنواره کارمزد بیمه ثالث برای شرکای بیمه‌بازار. بر اساس کل فروش و امتیاز خوش‌حسابی روی یکی از ۹ قله قرار بگیرید و کارمزد بیشتری از فروش بیمه ثالث بگیرید.">
 <meta name="theme-color" content="#F4EFE3">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fa_IR">
 <meta property="og:title" content="قله‌های شرکا | شرکای بیمه‌بازار">
-<meta property="og:description" content="هر قله بالاتر، کارمزد بیشتر. تا ۴۰٪ کارمزد نقدی و تا ۲۱٪ کارمزد قسطی.">
+<meta property="og:description" content="جشنواره کارمزد بیمه ثالث: هر قله بالاتر، کارمزد بیشتر.">
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/DanaVF.woff2" as="font" type="font/woff2" crossorigin>
@@ -26,6 +26,27 @@
 <link rel="stylesheet" href="css/cta.css">
 <link rel="stylesheet" href="css/footer.css">
 <script type="module" src="js/main.js"></script>
+<!-- Fetch every module in parallel instead of discovering them import by import. A missing entry only costs speed. -->
+<link rel="modulepreload" href="js/data/faq.js">
+<link rel="modulepreload" href="js/data/peaks.js">
+<link rel="modulepreload" href="js/data/rates.js">
+<link rel="modulepreload" href="js/lib/dom.js">
+<link rel="modulepreload" href="js/lib/format.js">
+<link rel="modulepreload" href="js/lib/math.js">
+<link rel="modulepreload" href="js/ui/calculator.js">
+<link rel="modulepreload" href="js/ui/faq.js">
+<link rel="modulepreload" href="js/ui/footer.js">
+<link rel="modulepreload" href="js/ui/hero.js">
+<link rel="modulepreload" href="js/ui/nav.js">
+<link rel="modulepreload" href="js/ui/peak-card.js">
+<link rel="modulepreload" href="js/ui/peaks-table.js">
+<link rel="modulepreload" href="js/ui/rate-text.js">
+<link rel="modulepreload" href="js/ui/rates-table.js">
+<link rel="modulepreload" href="js/ui/reveal.js">
+<link rel="modulepreload" href="js/ui/split-text.js">
+<link rel="modulepreload" href="js/ui/tabs.js">
+<link rel="modulepreload" href="js/ui/tracking.js">
+<link rel="modulepreload" href="js/ui/tree.js">
 <script type="text/javascript">
     (function(c,l,a,r,i,t,y){
         c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
@@ -80,10 +101,10 @@
     </div>
 
     <div class="hero-copy">
-      <span class="eyebrow rv" style="--d:150">طرح کارمزد عملکردی شرکای بیمه‌بازار</span>
+      <span class="eyebrow rv" style="--d:150">جشنواره کارمزد بیمه ثالث، ویژه شرکای بیمه‌بازار</span>
       <h1 class="h1" id="hero-title" data-split="300">قله‌های شرکا</h1>
       <p class="hero-sub" data-split="620">هر قله بالاتر، <span class="acc">کارمزد بیشتر<svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M98 6C70 3 34 3 2 7"/></svg></span></p>
-      <p class="lede rv" style="--d:1000">بر اساس عملکرد آخرین ماه، روی یکی از ۹ قله قرار می‌گیرید و <b>تا <span data-count="40">۴۰</span>٪ کارمزد نقدی</b> و <b>تا <span data-count="21">۲۱</span>٪ کارمزد قسطی</b> می‌گیرید.</p>
+      <p class="lede rv" style="--d:1000">بر اساس عملکرد آخرین ماه، روی یکی از ۹ قله قرار می‌گیرید و در فروش بیمه ثالث <b>تا <span data-count data-rate="cash"></span>٪ کارمزد نقدی</b> و <b>تا <span data-count data-rate="installment"></span>٪ کارمزد قسطی</b> می‌گیرید.</p>
       <div class="ctas rv" style="--d:1150">
         <a class="btn btn-dark" href="https://shoraka.net">ثبت‌نام در شرکا
           <span class="arr" aria-hidden="true"><svg class="a1" width="14" height="14" viewBox="0 0 16 16"><path d="M11.5 11.5l-7-7M10.5 4.5h-6v6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><svg class="a2" width="14" height="14" viewBox="0 0 16 16"><path d="M11.5 11.5l-7-7M10.5 4.5h-6v6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
@@ -92,7 +113,7 @@
       </div>
       <div class="facts">
         <span class="fact rv" style="--d:1300">۹ قله از الوند تا دماوند</span>
-        <span class="fact rv" style="--d:1380">بر اساس میزان فروش و امتیاز خوش‌حسابی</span>
+        <span class="fact rv" style="--d:1380">بر اساس کل فروش و امتیاز خوش‌حسابی</span>
         <span class="fact rv" style="--d:1460">ماهانه به‌روز می‌شود</span>
       </div>
     </div>
@@ -116,9 +137,9 @@
     </div>
     <div class="steps">
       <article class="step rv" style="--d:350"><span class="n">۱</span><h3>ارزیابی اولیه</h3><p>رده‌بندی اولیه هر شریک، بر اساس بهترین عملکرد سه ماه گذشته محاسبه می‌شود.</p></article>
-      <article class="step rv" style="--d:450"><span class="n">۲</span><h3>دو سنجه در هر ماه</h3><p>هر ماه فروش و امتیاز خوش‌حسابی شما به صورت مجزا بررسی می‌شود و بر اساس آن صعود یا کاهش ارتفاع خواهد داشت.</p></article>
+      <article class="step rv" style="--d:450"><span class="n">۲</span><h3>دو سنجه در هر ماه</h3><p>هر ماه کل فروش شما در همه رشته‌ها و امتیاز خوش‌حسابی‌تان جداگانه بررسی می‌شود. بر اساس آن صعود می‌کنید یا ارتفاع کم می‌کنید.</p></article>
       <article class="step rv" style="--d:550"><span class="n">۳</span><h3>ماهی یک قله</h3><p>جابه‌جایی تدریجی است. در هر ماه حداکثر یک قله بالا یا پایین می‌روید، پس ثبات عملکرد اهمیت دارد.</p></article>
-      <article class="step rv" style="--d:650"><span class="n">۴</span><h3>کارمزد خود را بگیرید</h3><p>کارمزدهای جشنواره بر اساس قله شما تعیین می‌شود: <b>تا ۴۰٪ در فروش نقدی</b> و تا <b>۲۱٪ در فروش قسطی</b>.</p></article>
+      <article class="step rv" style="--d:650"><span class="n">۴</span><h3>کارمزد خود را بگیرید</h3><p>کارمزد بیمه ثالث شما بر اساس قله‌تان تعیین می‌شود: <b>تا <span data-rate="cash"></span>٪ در فروش نقدی</b> و <b>تا <span data-rate="installment"></span>٪ در فروش قسطی</b>.</p></article>
     </div>
   </div>
 </section>
@@ -130,7 +151,7 @@
       <p class="lead rv" style="--d:250">برای رسیدن به هر قله، هر دو شرط آن باید برقرار باشد. نشانگر را روی نام هر قله ببرید تا حداقل فروش و سود آن را ببینید.</p>
     </div>
     <div class="ptable" id="ptable" role="table" aria-label="شرایط و کارمزد هر قله"></div>
-    <p class="foot-note rv" style="--d:300">نرخ‌های کارمزد این جدول برای شرکت‌های بیمه درجه ۱ است.</p>
+    <p class="foot-note rv" style="--d:300">بالاترین نرخ کارمزد هر قله در بیمه ثالث. نرخ هر شرکت بیمه را در <a href="#rates">جدول جزئیات کارمزد</a> ببینید.</p>
   </div>
 </section>
 
@@ -146,9 +167,9 @@
     </div>
     <div class="cards2">
       <article class="ccard rv" style="--d:350">
-        <div class="hd"><i style="background:var(--brick)"></i><h3>فروش ماهانه</h3></div>
-        <p>مجموع فروش قسطی و نقدی بیمه‌های خودرویی <b>(ثالث)</b> در آخرین ماه شمسی. هرچه فروش بیشتر، امتیاز فروش بالاتر.</p>
-        <div class="note">برای امتیاز دماوند: فروش <b>۲ میلیارد تومان</b> و بیشتر در ماه</div>
+        <div class="hd"><i style="background:var(--brick)"></i><h3>کل فروش ماهانه</h3></div>
+        <p>مجموع فروش نقدی و قسطی شما در <b>همه رشته‌های بیمه</b>، در آخرین ماه شمسی. هرچه فروش بیشتر، امتیاز فروش بالاتر.</p>
+        <div class="note">برای امتیاز دماوند: کل فروش <b>۲ میلیارد تومان</b> و بیشتر در ماه</div>
       </article>
       <article class="ccard rv" style="--d:450">
         <div class="hd"><i style="background:#6E4A2D"></i><h3>امتیاز خوش‌حسابی</h3></div>
@@ -170,7 +191,7 @@
   <div class="wrap">
     <div class="sec-head">
       <h2 class="h2" id="calc-title" data-split="0">روی کدام قله‌ ایستاده‌ام؟</h2>
-      <p class="lead rv" style="--d:250">فروش و امتیاز خوش‌حسابی را تغییر دهید تا ببینید شایسته کدام قله هستید.</p>
+      <p class="lead rv" style="--d:250">کل فروش ماهانه و امتیاز خوش‌حسابی را تغییر دهید تا ببینید شایسته کدام قله هستید.</p>
     </div>
     <div class="calc-body">
       <div class="panel rv" style="--d:350">
@@ -183,7 +204,7 @@
       <div class="side">
         <div class="panel rv" style="--d:450">
           <div class="ctrl">
-            <div class="hd"><label for="sales">فروش ماهانه</label><output id="salesOut" for="sales">۱٫۲ میلیارد تومان</output></div>
+            <div class="hd"><label for="sales">کل فروش ماهانه</label><output id="salesOut" for="sales">۱٫۲ میلیارد تومان</output></div>
             <input id="sales" type="range" min="0" max="1000" step="1" value="632" aria-describedby="salesRange">
             <div class="rgx" id="salesRange"><span>صفر</span><span>۳ میلیارد تومان</span></div>
           </div>
@@ -195,11 +216,11 @@
         </div>
         <div class="panel mine rv" style="--d:550">
           <div class="mine-hd">
-            <h3>کارمزد شما روی قله <span id="mineName">شاه‌البرز</span></h3>
+            <h3>کارمزد بیمه ثالث شما روی قله <span id="mineName">شاه‌البرز</span></h3>
             <a class="mine-lnk" href="#rates">جزئیات کارمزد این قله<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1.5v8M2.5 6.5 6 10l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
           </div>
-          <div class="mine-st"><div><span>کارمزد نقدی تا</span><b id="mineCash">۲۴٪</b></div><div><span>کارمزد قسطی تا</span><b id="mineInst">۱۴٪</b></div></div>
-          <p class="mine-cap">نرخ شرکت‌های بیمه درجه ۱ در بیمه ثالث</p>
+          <div class="mine-st"><div><span>کارمزد نقدی تا</span><b id="mineCash"></b></div><div><span>کارمزد قسطی تا</span><b id="mineInst"></b></div></div>
+          <p class="mine-cap">بالاترین نرخ میان شرکت‌های بیمه، در بیمه ثالث</p>
         </div>
       </div>
     </div>
@@ -212,7 +233,7 @@
     <div class="rates-head">
       <div class="ttl">
         <h2 class="h2" id="rates-title" data-split="0">جزئیات کارمزد قله</h2>
-        <p class="lead rv" style="--d:250">کارمزد قله فعلی شما، کنار قله قبلی، قله بعدی و بالاترین قله، برای سه گروه شرکت‌های بیمه.</p>
+        <p class="lead rv" style="--d:250">نرخ هر شرکت بیمه در بیمه ثالث، از الوند تا دماوند. ستون آخر، نرخ قله فعلی شماست.</p>
       </div>
       <div class="tabs rv" style="--d:300" role="tablist" aria-label="نوع بیمه">
         <span class="pill" aria-hidden="true"></span>
@@ -221,8 +242,11 @@
       </div>
     </div>
     <div id="pn-tp" class="panelx" role="tabpanel" aria-labelledby="tab-tp">
-      <div class="ctx rv" style="--d:350"><span>بر اساس محاسبه‌گر، شما روی این قله هستید:</span><span class="ctx-pk"><span class="b" id="ctxNum">۵</span><span id="ctxName">شاه‌البرز</span></span><a class="ctx-lnk" href="#calc">تغییر در محاسبه‌گر ↑</a></div>
-      <div class="rt-scroll rv" style="--d:400"><div class="rt" id="rt" aria-live="polite"></div></div>
+      <div class="ctx rv" style="--d:350"><span>بر اساس محاسبه‌گر، شما روی این قله هستید:</span><span class="ctx-pk" aria-live="polite"><span class="b" id="ctxNum">۵</span><span id="ctxName">شاه‌البرز</span></span><a class="ctx-lnk" href="#calc">تغییر در محاسبه‌گر ↑</a></div>
+      <div class="rt-wrap rv" style="--d:400">
+        <table class="rt" id="rt"><caption class="sr">کارمزد بیمه ثالث هر شرکت بیمه</caption></table>
+        <button type="button" class="rt-more" id="rtMoreBtn" aria-expanded="false" aria-controls="rtMore"><span class="lb">نمایش همه شرکت‌ها</span><svg class="chev" width="16" height="16" viewBox="0 0 18 18" aria-hidden="true"><path d="M4.5 7l4.5 4.5L13.5 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </div>
     </div>
     <div id="pn-ot" class="panelx" role="tabpanel" aria-labelledby="tab-ot" hidden>
       <div class="soon">
@@ -254,8 +278,9 @@
       <div class="niche">
         <h2 id="cta-title" data-split="250">اولین قله را همین ماه فتح کنید</h2>
         <p class="rv" style="--d:600">فروش بیشتر، اقساط به‌موقع، کارمزد بالاتر.</p>
-        <a class="btn btn-brick rv" style="--d:750" href="https://shoraka.net">ثبت‌نام در شرکا</a>
-        <a class="btn btn-outline rv" style="--d:850" href="#calc">محاسبه ارتفاع</a>
+        <a class="btn btn-brick rv" style="--d:750" href="https://survey.porsline.ir/s/B3IX6RUb" target="_blank" rel="noopener" data-track="activation_request_click">درخواست فعال‌سازی<span class="sr"> (در برگه جدید باز می‌شود)</span></a>
+        <a class="btn btn-outline rv" style="--d:850" href="https://shoraka.net">ثبت‌نام در شرکا</a>
+        <a class="niche-lnk rv" style="--d:950" href="#calc">محاسبه ارتفاع</a>
       </div>
       <div class="niche-wrap rv" style="--d:100">
         <div class="arch" id="arch"><span class="lamp" aria-hidden="true"></span><svg class="tree" id="tree" viewBox="0 0 512 480" preserveAspectRatio="xMidYMax meet" aria-hidden="true"></svg></div>
