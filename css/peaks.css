@@ -16,6 +16,8 @@
 .chip span:last-child{flex:1}
 .chip.zero{background:#B9B1A4}
 .foot-note{margin:40px 0 0;text-align:center;font-size:14px;line-height:1.65;color:var(--muted)}
+.foot-note a{font-weight:700;color:var(--ink-2);text-decoration:none;border-bottom:1px dashed var(--line-2)}
+.foot-note a:hover{border-bottom-color:var(--ink-2)}
 @media (max-width:980px){
   .prow{grid-template-columns:1fr 1fr;gap:6px 16px;padding:16px 20px}
   .prow.head{display:none}

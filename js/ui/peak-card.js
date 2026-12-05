@@ -1,16 +1,16 @@
 // Floating card with a peak's height, region, minimum sales and profit. Opened from the hero bars and peak chips.
 import { $, $$ } from "../lib/dom.js";
-import { fa, money } from "../lib/format.js";
+import { fa, money, pct } from "../lib/format.js";
 import { PEAKS, SALES_MIN } from "../data/peaks.js";
-import { CASH } from "../data/rates.js";
+import { maxRate } from "../data/rates.js";
 
 const card = $("#peakcard");
 let cardFor = null;
 export function peakStats(l) {
   if (l === 0) return null;
-  const rate = CASH[1][l];
-  if (l === 1) return { sales: "بدون حداقل", profit: fa(rate) + "٪ از فروش", cap: "با نرخ نقدی " + fa(rate) + "٪ شرکت‌های درجه ۱" };
-  return { sales: money(SALES_MIN[l]) + " تومان", profit: money(SALES_MIN[l] * rate / 100) + " تومان", cap: "سود ماهانه با حداقل فروش و بیشترین کارمزد این قله (نقدی " + fa(rate) + "٪)" };
+  const rate = maxRate("cash", l);
+  if (l === 1) return { sales: "بدون حداقل", profit: pct(rate) + " از فروش ثالث", cap: "با بالاترین نرخ نقدی این قله در بیمه ثالث" };
+  return { sales: money(SALES_MIN[l]) + " تومان", profit: money(SALES_MIN[l] * rate / 100) + " تومان", cap: "اگر همه این فروش، ثالث نقدی با بالاترین نرخ این قله (" + pct(rate) + ") باشد" };
 }
 function showCard(el, l) {
   const p = PEAKS[l], st = peakStats(l);

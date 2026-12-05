@@ -13,6 +13,8 @@
 .qa .ans>div{overflow:hidden}
 .qa .ans p{margin:0;padding:0 20px 18px;font-size:15.5px;line-height:1.7;color:var(--body);opacity:0;transform:translateY(-4px);transition:opacity .4s ease,transform .5s var(--out)}
 .qa.open .ans p{opacity:1;transform:none;transition-delay:.08s}
+.qa .ans a{font-weight:700;color:var(--ink);text-decoration:none;border-bottom:1px dashed var(--line-2)}
+.qa .ans a:hover{border-bottom-color:var(--ink-2)}
 @media (max-width:720px){
   .faq{padding:72px 0 64px}
 }
