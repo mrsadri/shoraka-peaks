@@ -48,13 +48,26 @@ export function initPeakCard() {
   document.addEventListener("pointerdown", (e) => { if (cardFor && !e.target.closest(".col,.chip")) hideCard(); });
 }
 
+// Three ways in, kept apart so they don't undo each other:
+//   mouse/pen: hover shows, leaving hides (only on devices that can really hover, so a phone's
+//              synthetic mouse events after a scroll can't pop the card open);
+//   keyboard:  focus shows only when it is keyboard focus (:focus-visible), blur hides;
+//   touch:     a tap toggles. (A tap also focuses the button on Android; if focus opened the card,
+//              the click that follows would close it again, which made taps look dead.)
+const canHover = matchMedia("(hover: hover)");
+const isHover = (e) => (e.pointerType === "mouse" || e.pointerType === "pen") && canHover.matches;
+
 export function bindCard(el, l) {
-  el.addEventListener("pointerenter", (e) => { if (e.pointerType !== "touch") showCard(el, l); });
-  el.addEventListener("pointerleave", (e) => { if (e.pointerType !== "touch") hideCard(); });
-  el.addEventListener("focus", () => showCard(el, l));
-  el.addEventListener("blur", hideCard);
-  el.addEventListener("click", (e) => {
-    if (e.pointerType === "mouse") return;
+  let downType = "";
+  el.addEventListener("pointerdown", (e) => { downType = e.pointerType; });
+  el.addEventListener("pointerenter", (e) => { if (isHover(e)) showCard(el, l); });
+  el.addEventListener("pointerleave", (e) => { if (isHover(e)) hideCard(); });
+  el.addEventListener("focus", () => { if (el.matches(":focus-visible")) showCard(el, l); });
+  el.addEventListener("blur", () => { if (cardFor === el) hideCard(); });
+  el.addEventListener("click", () => {
+    const type = downType; downType = "";
+    if ((type === "mouse" || type === "pen") && canHover.matches) return; // hover already handles these
+    if (type === "") return; // keyboard Enter/Space: focus already shows the card
     if (cardFor === el) { hideCard(); return; }
     hideCard(); el.classList.add("act"); showCard(el, l);
   });
