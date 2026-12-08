@@ -15,7 +15,5 @@ export function money(v) {
 /** Percent in Persian digits: 24 → «۲۴٪». */
 export const pct = (v) => fa(v) + "٪";
 
-export const NOT_ANNOUNCED = "اعلام نشده";
-
-/** A {min, max} span as text: «از ۱۴٪ تا ۴۰٪», a single «۴٪» when flat, or «اعلام نشده» when null. */
-export const spanText = (s) => (!s ? NOT_ANNOUNCED : s.min === s.max ? pct(s.max) : "از " + pct(s.min) + " تا " + pct(s.max));
+/** A {min, max} span as text: «از ۱۴٪ تا ۴۰٪», or a single «۴٪» when flat. */
+export const spanText = (s) => (s.min === s.max ? pct(s.max) : "از " + pct(s.min) + " تا " + pct(s.max));

@@ -1,17 +1,19 @@
-// Rates table (third-party tab): one row per insurer group.
+// Rates table (third-party insurance): one row per insurer group.
 // Cash and installment columns show the span from Alvand to Damavand; the last column shows the
 // rates on the peak the calculator currently puts the partner on. Built once; only that column updates.
 import { $, $$, reduced } from "../lib/dom.js";
-import { fa, pct, spanText, NOT_ANNOUNCED } from "../lib/format.js";
+import { fa, pct, spanText } from "../lib/format.js";
 import { PEAKS } from "../data/peaks.js";
 import { RATES_THIRD_PARTY, rateAt, span } from "../data/rates.js";
 
 const VISIBLE_ROWS = 4;
+// A rate the insurer has no figure for: a dash on screen, words for screen readers.
+const NO_RATE = '<span aria-hidden="true">–</span><span class="sr">بدون نرخ قسطی</span>';
 const table = $("#rt");
 const more = $("#rtMoreBtn");
 let shownPeak = -1;
 
-const spanCell = (series, k) => `<td data-k="${k}"${series ? "" : ' class="na"'}>${spanText(span(series))}</td>`;
+const spanCell = (series, k) => (series ? `<td data-k="${k}">${spanText(span(series))}</td>` : `<td data-k="${k}" class="na">${NO_RATE}</td>`);
 const row = (r, i) => `<tr data-i="${i}"><th scope="row">${r.label}</th>${spanCell(r.cash, "کارمزد نقدی")}${spanCell(r.installment, "کارمزد قسطی")}<td class="you" data-k="روی قله شما"></td></tr>`;
 
 export function renderRatesTable() {
@@ -38,7 +40,7 @@ export function renderRatesTable() {
 const youCell = (r, pk) => {
   if (pk === 0) return `<span class="base">کارمزد پایه</span>`;
   const c = rateAt(r.cash, pk), q = rateAt(r.installment, pk);
-  return `<span class="pair"><span class="rate"><i>نقدی</i><b>${pct(c)}</b></span><span class="rate"><i>قسطی</i>${q == null ? `<b class="na">${NOT_ANNOUNCED}</b>` : `<b>${pct(q)}</b>`}</span></span>`;
+  return `<span class="pair"><span class="rate"><i>نقدی</i><b>${pct(c)}</b></span><span class="rate"><i>قسطی</i>${q == null ? `<b class="na">${NO_RATE}</b>` : `<b>${pct(q)}</b>`}</span></span>`;
 };
 
 /** Shows the rates of peak `pk` in the «روی قله شما» column. */

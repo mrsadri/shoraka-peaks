@@ -1,0 +1,12 @@
+{
+  "name": "shoraka-peaks",
+  "private": true,
+  "type": "module",
+  "description": "قله‌های شرکا: commission landing page",
+  "scripts": {
+    "build": "node tools/build.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
+}

@@ -9,7 +9,7 @@
 // Fields:
 //   label        row name shown on the page (insurers with identical rates share a row)
 //   cash         cash-sale commission (کارمزد نقدی)
-//   installment  total installment-sale commission (کارمزد قسطی); null = not announced yet
+//   installment  total installment-sale commission (کارمزد قسطی); null = no rate, shown as «–»
 //   terms        down payment % and number of installments, kept for reference only (not shown)
 //   instantInstallment  optional, same shape as installment: the part paid upfront («آنی»).
 //                Not shown for now (product decision); add it here to enable «۱۸٪ (۱۲٪ آنی)».
