@@ -1,12 +1,15 @@
-# قله‌های شرکا — Commission landing page
+# قله‌های شرکا: Commission landing page
 
-Static single-page site (RTL, Persian) deployed with GitHub Pages from `main`.
-No build step and no dependencies: plain HTML, CSS files and native ES modules.
+Single-page site (RTL, Persian) for Bimebazar partners, published on GitHub Pages.
+
+The source is plain HTML, CSS files and native ES modules, readable and runnable as-is.
+For production, a small build inlines everything into one `index.html` (one request instead of ~35),
+which keeps the page fast on high-latency mobile connections.
 
 ## Structure
 
 ```
-index.html            markup only
+index.html            markup only (links the stylesheets and js/main.js)
 css/
   base.css            fonts, design tokens, reset, buttons, headings, reveal motion
   nav.css … footer.css   one file per page section, each with its own breakpoints
@@ -17,8 +20,9 @@ js/
   data/               peaks, FAQ and other content
   lib/                helpers: DOM shortcuts, Persian number formatting, math
   ui/                 one module per section or widget
-fonts/                DanaVF (variable) and Vazirmatn fallback
-.nojekyll             serve files as-is, no Jekyll build
+fonts/                DanaVF (variable); Vazirmatn-dot is a 1 KB subset for the «·» Dana lacks
+tools/build.mjs       production build → dist/
+.github/workflows/    builds and deploys dist/ to GitHub Pages on every push to main
 ```
 
 Microsoft Clarity is loaded by the inline snippet in `<head>`.
@@ -28,13 +32,20 @@ Microsoft Clarity is loaded by the inline snippet in `<head>`.
 ES modules do not load from `file://`, so serve the folder:
 
 ```sh
-npx serve .
-# or: python3 -m http.server 8000  (works, but its small connection queue can
-#     occasionally drop one of the many module requests; reload if a section is blank)
+npx serve .           # the source, as you edit it
 ```
 
-When adding a module under `js/`, also add a `<link rel="modulepreload">` for it in `index.html`.
+## Build
+
+```sh
+npm ci
+npm run build         # → dist/index.html (+ fonts, favicon): everything needed to host the page
+npx serve dist        # check the built page
+```
+
+The build stops with an error rather than ship a page it could not assemble.
 
 ## Deploy
 
-Commit and push to `main`; GitHub Pages redeploys automatically.
+Push to `main`. The workflow builds and publishes `dist/` to GitHub Pages
+(repo setting: Pages → Source → GitHub Actions). To host elsewhere, run the build and serve `dist/` as static files.

@@ -60,7 +60,7 @@ function fillNext() {
   set("s", sOk, sOk ? "شرط فروش برقرار است" : `<b>${money(SALES_MIN[nx] - S)} تومان</b> فروش بیشتر`,
     S / SALES_MIN[nx], "اکنون: " + (S <= 0 ? "صفر" : money(S)), "هدف: " + money(SALES_MIN[nx]));
   const tq = SCORE_GT[nx] + 1, pts = tq - Q;
-  set("q", qOk, qOk ? "شرط خوش‌حسابی برقرار است" : `<b>${fa(pts)} امتیاز</b> بیشتر` + (S > 0 ? `<span class="nx-sm">یعنی حدود ${money(pts / 100 * S)} تومان قسط معوق کمتر</span>` : ""),
+  set("q", qOk, qOk ? "شرط خوش‌حسابی برقرار است" : `<b>${fa(pts)} امتیاز</b> بیشتر` + (S > 0 ? `<span class="nx-sm">یعنی حدود ${money(pts / 100 * S)} تومان قسط بیشتر که به‌موقع پرداخت شود</span>` : ""),
     (Q - 84) / (tq - 84), "اکنون: " + fa(Q), "هدف: بالای " + fa(SCORE_GT[nx]));
   const Sn = Math.max(S, SALES_MIN[nx]);
   const lo = Sn * maxRate("installment", nx) / 100 - S * maxRate("installment", pk) / 100;

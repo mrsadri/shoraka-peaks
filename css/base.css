@@ -1,6 +1,7 @@
 /* Fonts, design tokens, reset, shared components (buttons, headings) and reveal motion. */
 @font-face{font-family:"DanaVF";src:url("../fonts/DanaVF.woff2") format("woff2-variations"),url("../fonts/DanaVF.woff2") format("woff2"),url("../fonts/DanaVF.woff") format("woff");font-weight:100 900;font-display:swap}
-@font-face{font-family:"Vazirmatn";src:url("../fonts/Vazirmatn.woff2") format("woff2");font-weight:100 900;font-display:swap}
+/* Dana lacks the middle dot «·»; this 1 KB Vazirmatn subset supplies only that glyph (was the whole 109 KB font). */
+@font-face{font-family:"Vazirmatn";src:url("../fonts/Vazirmatn-dot.woff2") format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+00B7}
 
 :root{
   --paper:#F4EFE3;--paper-2:#EDE5D3;--paper-3:#E6DCC7;--card:#FBF8F1;

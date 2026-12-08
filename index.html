@@ -26,27 +26,6 @@
 <link rel="stylesheet" href="css/cta.css">
 <link rel="stylesheet" href="css/footer.css">
 <script type="module" src="js/main.js"></script>
-<!-- Fetch every module in parallel instead of discovering them import by import. A missing entry only costs speed. -->
-<link rel="modulepreload" href="js/data/faq.js">
-<link rel="modulepreload" href="js/data/peaks.js">
-<link rel="modulepreload" href="js/data/rates.js">
-<link rel="modulepreload" href="js/lib/dom.js">
-<link rel="modulepreload" href="js/lib/format.js">
-<link rel="modulepreload" href="js/lib/math.js">
-<link rel="modulepreload" href="js/ui/calculator.js">
-<link rel="modulepreload" href="js/ui/faq.js">
-<link rel="modulepreload" href="js/ui/footer.js">
-<link rel="modulepreload" href="js/ui/hero.js">
-<link rel="modulepreload" href="js/ui/nav.js">
-<link rel="modulepreload" href="js/ui/peak-card.js">
-<link rel="modulepreload" href="js/ui/peaks-table.js">
-<link rel="modulepreload" href="js/ui/rate-text.js">
-<link rel="modulepreload" href="js/ui/rates-table.js">
-<link rel="modulepreload" href="js/ui/reveal.js">
-<link rel="modulepreload" href="js/ui/split-text.js">
-<link rel="modulepreload" href="js/ui/tabs.js">
-<link rel="modulepreload" href="js/ui/tracking.js">
-<link rel="modulepreload" href="js/ui/tree.js">
 <script type="text/javascript">
     (function(c,l,a,r,i,t,y){
         c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
@@ -136,7 +115,7 @@
       <p class="lead rv" style="--d:250">چهار قدم ساده که قله و کارمزد شما را تعیین می‌کند.</p>
     </div>
     <div class="steps">
-      <article class="step rv" style="--d:350"><span class="n">۱</span><h3>ارزیابی اولیه</h3><p>رده‌بندی اولیه هر شریک، بر اساس بهترین عملکرد سه ماه گذشته محاسبه می‌شود.</p></article>
+      <article class="step rv" style="--d:350"><span class="n">۱</span><h3>ارزیابی اولیه</h3><p>شرکای فعلی بر اساس بهترین عملکرد سه ماه گذشته و شرکای جدید بر اساس عملکرد اولین ماه شمسی‌شان رده‌بندی می‌شوند.</p></article>
       <article class="step rv" style="--d:450"><span class="n">۲</span><h3>دو سنجه در هر ماه</h3><p>هر ماه کل فروش شما در همه رشته‌ها و امتیاز خوش‌حسابی‌تان جداگانه بررسی می‌شود. بر اساس آن صعود می‌کنید یا ارتفاع کم می‌کنید.</p></article>
       <article class="step rv" style="--d:550"><span class="n">۳</span><h3>ماهی یک قله</h3><p>جابه‌جایی تدریجی است. در هر ماه حداکثر یک قله بالا یا پایین می‌روید، پس ثبات عملکرد اهمیت دارد.</p></article>
       <article class="step rv" style="--d:650"><span class="n">۴</span><h3>کارمزد خود را بگیرید</h3><p>کارمزد بیمه ثالث شما بر اساس قله‌تان تعیین می‌شود: <b>تا <span data-rate="cash"></span>٪ در فروش نقدی</b> و <b>تا <span data-rate="installment"></span>٪ در فروش قسطی</b>.</p></article>
@@ -173,8 +152,8 @@
       </article>
       <article class="ccard rv" style="--d:450">
         <div class="hd"><i style="background:#6E4A2D"></i><h3>امتیاز خوش‌حسابی</h3></div>
-        <p>مبلغ اقساطی که بین ۲۰ام هر ماه تا ۲۰ام ماه بعد سررسید شده‌اند و <b>تا پایان ماه پرداخت نشده‌اند</b>، تقسیم بر مبلغ کل فروش ماه شمسی قبل.</p>
-        <div class="note">امتیاز خوش‌حسابی = ۱۰۰ منهای درصد اقساط پرداخت‌نشده به فروش ماه قبل</div>
+        <p>مجموع سفارشات نقدی ماه شمسی قبل و مبلغ اقساطی که بین ۲۰ام هر ماه تا ۲۰ام ماه بعد سررسید شده و <b>تا پایان ماه پرداخت شده‌اند</b>، تقسیم بر مبلغ کل فروش (نقدی و قسطی) ماه شمسی قبل.</p>
+        <div class="note">امتیاز خوش‌حسابی = (فروش نقدی + اقساط به‌موقع پرداخت‌شده) ÷ کل فروش ماه قبل، به درصد</div>
       </article>
     </div>
     <div class="zero-rule rv" style="--d:550">
@@ -235,32 +214,11 @@
         <h2 class="h2" id="rates-title" data-split="0">جزئیات کارمزد قله</h2>
         <p class="lead rv" style="--d:250">نرخ هر شرکت بیمه در بیمه ثالث، از الوند تا دماوند. ستون آخر، نرخ قله فعلی شماست.</p>
       </div>
-      <div class="tabs rv" style="--d:300" role="tablist" aria-label="نوع بیمه">
-        <span class="pill" aria-hidden="true"></span>
-        <button class="tab" role="tab" id="tab-tp" aria-selected="true" aria-controls="pn-tp">ثالث</button>
-        <button class="tab" role="tab" id="tab-ot" aria-selected="false" aria-controls="pn-ot" tabindex="-1">سایر بیمه‌ها</button>
-      </div>
     </div>
-    <div id="pn-tp" class="panelx" role="tabpanel" aria-labelledby="tab-tp">
-      <div class="ctx rv" style="--d:350"><span>بر اساس محاسبه‌گر، شما روی این قله هستید:</span><span class="ctx-pk" aria-live="polite"><span class="b" id="ctxNum">۵</span><span id="ctxName">شاه‌البرز</span></span><a class="ctx-lnk" href="#calc">تغییر در محاسبه‌گر ↑</a></div>
-      <div class="rt-wrap rv" style="--d:400">
-        <table class="rt" id="rt"><caption class="sr">کارمزد بیمه ثالث هر شرکت بیمه</caption></table>
-        <button type="button" class="rt-more" id="rtMoreBtn" aria-expanded="false" aria-controls="rtMore"><span class="lb">نمایش همه شرکت‌ها</span><svg class="chev" width="16" height="16" viewBox="0 0 18 18" aria-hidden="true"><path d="M4.5 7l4.5 4.5L13.5 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-      </div>
-    </div>
-    <div id="pn-ot" class="panelx" role="tabpanel" aria-labelledby="tab-ot" hidden>
-      <div class="soon">
-        <svg width="120" height="84" viewBox="0 0 120 84" aria-hidden="true">
-          <path d="M4 80 38 26l14 20 12-16 52 50Z" fill="#EDE3CF"/>
-          <path d="M38 26 32 36l6-3 5 4Z" fill="#FBF8F1"/>
-          <path class="trailp" d="M12 76c14-6 22-14 30-24s16-10 22-16" fill="none" stroke="var(--ink-2)" stroke-width="2" stroke-linecap="round"/>
-          <path d="M64 36V18" stroke="var(--ink)" stroke-width="2" stroke-linecap="round"/><path d="M65 18h12l-3 4 3 4H65Z" fill="var(--brick)"/>
-        </svg>
-        <div>
-          <h3>به‌زودی اعلام می‌شود</h3>
-          <p>نرخ کارمزد سایر بیمه‌ها در حال محاسبه است و به‌زودی همین‌جا منتشر می‌شود.</p>
-        </div>
-      </div>
+    <div class="ctx rv" style="--d:350"><span>بر اساس محاسبه‌گر، شما روی این قله هستید:</span><span class="ctx-pk" aria-live="polite"><span class="b" id="ctxNum">۵</span><span id="ctxName">شاه‌البرز</span></span><a class="ctx-lnk" href="#calc">تغییر در محاسبه‌گر ↑</a></div>
+    <div class="rt-wrap rv" style="--d:400">
+      <table class="rt" id="rt"><caption class="sr">کارمزد بیمه ثالث هر شرکت بیمه</caption></table>
+      <button type="button" class="rt-more" id="rtMoreBtn" aria-expanded="false" aria-controls="rtMore"><span class="lb">نمایش همه شرکت‌ها</span><svg class="chev" width="16" height="16" viewBox="0 0 18 18" aria-hidden="true"><path d="M4.5 7l4.5 4.5L13.5 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     </div>
   </div>
 </section>
